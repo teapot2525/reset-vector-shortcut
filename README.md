@@ -1,5 +1,7 @@
 # Reset Vector Shortcut
 
+[![GitHub Release](https://img.shields.io/github/v/release/teapot2525/reset-vector-shortcut)](https://github.com/teapot2525/reset-vector-shortcut/releases/latest)
+
 [English](#english) | [日本語](#日本語)
 
 ---
