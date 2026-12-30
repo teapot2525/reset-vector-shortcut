@@ -30,20 +30,20 @@ Deleting `/data/system_ce/0/shortcut_service/packages/com.android.shell.xml` rem
 
 ## 日本語
 
-LSPosed Vector Manager のピン留めホーム画面ショー トカットの登録状態（`com.android.shell.xml`）をリ セットするアクションモジュールです。
+LSPosed Vector Manager のピン留めホーム画面ショートカットの登録状態（`com.android.shell.xml`）をリセットするアクションモジュールです。
 
 ### 概要
 ショートカットを引き継げないホームアプリ（ランチャー）へ変更した際、Android の `ShortcutService` が `com.android.shell.xml` 内に古いピン留め記録を残すことがあります。その結果、Vector 側で作成済み扱い （チェックマーク付き）のままになり、タップしても再作成できなくなります。このモジュールでは「アクション」ボタンから該当ファイルを削除し、再作成できる状態に戻せます。
 
 ### 動作要件
-- Magisk v28 以降（モジュールの**アクション**ボタ ンを使用するため。KernelSU / APatch でも `action.sh` に対応しているため動作する可能性がありますが未 検証です）
+- Magisk v28 以降（モジュールの**アクション**ボタンを使用するため。KernelSU / APatch でも `action.sh` に対応しているため動作する可能性がありますが未検証です）
 - LSPosed Vector Manager
 
 ### 使い方
-1. [Releases](https://github.com/teapot2525/reset-vector-shortcut/releases/latest) から最新バージョ ンの ZIP ファイルをダウンロードし、root 管理アプリの **モジュール** → **ストレージからインストール** から導入して再起動します。
-2. ショートカットを作り直したいときに、**モジュー ル** → **Reset Vector Shortcut** → **アクション** をタップします。
+1. [Releases](https://github.com/teapot2525/reset-vector-shortcut/releases/latest) から最新バージョンの ZIP ファイルをダウンロードし、root 管理アプリの **モジュール** → **ストレージからインストール** から導入して再起動します。
+2. ショートカットを作り直したいときに、**モジュール** → **Reset Vector Shortcut** → **アクション** をタップします。
 3. 端末を再起動します。
-4. Vector Manager を開き、**System status** → **How to open Vector** → **Home screen shortcut** から再配置します。
+4. Vector Manager を開き、**システムの状態** → **Vector を開く方法** → **ホーム画面のショートカットを作成** から再配置します。
 
 ### 注意点
-`/data/system_ce/0/shortcut_service/packages/com.android.shell.xml` を削除すると、`com.android.shell` に紐づくピン留めショートカットの登録情報がすべて消去されます。すでにホーム画面へ設置済みのショートカット（Vector を含む）も再起動後は使えなくなるた め、必要に応じて削除したうえで再作成してください。
+`/data/system_ce/0/shortcut_service/packages/com.android.shell.xml` を削除すると、`com.android.shell` に紐づくピン留めショートカットの登録情報がすべて消去されます。すでにホーム画面へ設置済みのショートカット（Vector を含む）も再起動後は使えなくなるため、必要に応じて削除したうえで再作成してください。
