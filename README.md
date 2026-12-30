@@ -1,19 +1,47 @@
 # Reset Vector Shortcut
 
+[English](#english) | [日本語](#日本語)
+
+---
+
+## English
+
 Magisk action module to reset the pinned home screen shortcut state (`com.android.shell.xml`) for LSPosed Vector Manager.
 
-## Why?
+### Why?
 When switching to a launcher that does not carry over shortcuts, Android's `ShortcutService` may keep stale pinned shortcut records under `com.android.shell.xml`. This causes LSPosed Vector Manager to show a checkmark and ignore taps when trying to recreate the home screen shortcut.
 
-## Requirements
+### Requirements
 - Magisk v28 or later (for the module **Action** button)
 - LSPosed Vector Manager
 
-## Usage
-1. Flash `reset_vector_sc-v1.0.zip` in Magisk (**Modules** -> **Install from storage**) and reboot.
+### Usage
+1. Flash `reset_vector_sc-v1.0fix.zip` in Magisk (**Modules** -> **Install from storage**) and reboot.
 2. Whenever you need to recreate the Vector shortcut, go to **Modules** -> **Reset Vector Shortcut** -> tap **Action**.
 3. Reboot your device.
 4. Open Vector Manager -> **System status** -> **How to open Vector** -> **Home screen shortcut**.
 
-## Note
-Deleting `/data/system_ce/0/shortcut_service/packages/com.android.shell.xml` removes all pinned shortcuts associated with `com.android.shell`.
+### Note
+Deleting `/data/system_ce/0/shortcut_service/packages/com.android.shell.xml` removes all pinned shortcut records associated with `com.android.shell`. Any existing `com.android.shell` shortcuts already placed on your home screen (including Vector's) will stop working after reboot and will need to be recreated.
+
+---
+
+## 日本語
+
+LSPosed Vector Manager のピン留めホーム画面ショートカットの登録状態（`com.android.shell.xml`）をリセットする Magisk アクションモジュールです。
+
+### 概要
+ショートカットを引き継げないホームアプリ（ランチャー）へ変更した際、Android の `ShortcutService` が `com.android.shell.xml` 内に古いピン留め記録を残すことがあります。その結果、Vector 側で作成済み扱い（チェックマーク付き）のままになり、タップしても再作成できなくなります。このモジュールでは Magisk の「アクション」ボタンから該当ファイルを削除し、再作成できる状態に戻せます。
+
+### 動作要件
+- Magisk v28 以降（モジュールの**アクション**ボタンを使用するため）
+- LSPosed Vector Manager
+
+### 使い方
+1. Magisk の **モジュール** → **ストレージからインストール** から `reset_vector_sc-v1.0fix.zip` を導入し、再起動します。
+2. ショートカットを作り直したいときに、**モジュール** → **Reset Vector Shortcut** → **アクション** をタップします。
+3. 端末を再起動します。
+4. Vector Manager を開き、**System status** → **How to open Vector** → **Home screen shortcut** から再配置します。
+
+### 注意点
+`/data/system_ce/0/shortcut_service/packages/com.android.shell.xml` を削除すると、`com.android.shell` に紐づくピン留めショートカットの登録情報がすべて消去されます。すでにホーム画面へ設置済みのショートカット（Vector を含む）も再起動後は使えなくなるため、必要に応じて削除したうえで再作成してください。
